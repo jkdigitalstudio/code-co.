@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Code &amp; Co</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+
+:root{
+  --bg:#05070f;
+  --panel:#0b1020;
+  --panel2:#10172a;
+  --text:#f8fafc;
+  --muted:rgba(226,232,240,.72);
+  --line:rgba(148,163,184,.18);
+  --cyan:#67e8f9;
+  --blue:#38bdf8;
+  --violet:#a78bfa;
+  --gold:#d8b37c;
+}
+
+body{
+  font-family:'DM Sans',Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+body:before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 18% 10%,rgba(56,189,248,.20),transparent 28%),
+    radial-gradient(circle at 80% 20%,rgba(167,139,250,.18),transparent 26%),
+    radial-gradient(circle at 50% 90%,rgba(216,179,124,.10),transparent 30%),
+    linear-gradient(135deg,#05070f,#0b1020 45%,#05070f);
+  z-index:-2;
+}
+
+body:after{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),transparent 85%);
+  z-index:-1;
+}
+
+.container{width:min(1200px,92%);margin:auto}
+
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:1000;
+  background:rgba(5,7,15,.78);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:17px 0;
+}
+
+.logo-wrap{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  text-decoration:none;
+}
+
+
+
+.logo-text{
+  font-family:'Outfit',Arial,sans-serif;
+  font-size:1.75rem;
+  letter-spacing:.015em;
+  color:#f8fafc;
+  font-weight:700;
+}
+
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:28px;
+}
+
+nav a{
+  color:rgba(248,250,252,.75);
+  text-decoration:none;
+  font-weight:600;
+  font-size:.95rem;
+  transition:.3s ease;
+}
+
+nav a:hover{color:var(--cyan)}
+
+.btn{
+  display:inline-block;
+  padding:14px 26px;
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:800;
+  transition:.3s ease;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+  color:#020617;
+  box-shadow:0 18px 45px rgba(56,189,248,.22);
+}
+
+.btn-secondary{
+  border:1px solid rgba(103,232,249,.26);
+  color:#e0f2fe;
+  background:rgba(15,23,42,.72);
+}
+
+.btn:hover{transform:translateY(-3px)}
+
+section{padding:118px 0}
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding-top:125px;
+}
+
+.grid-2{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:64px;
+  align-items:center;
+}
+
+small{
+  letter-spacing:.34rem;
+  text-transform:uppercase;
+  color:var(--cyan);
+  font-weight:800;
+  font-size:.78rem;
+}
+
+h1,h2,h3{
+  font-family:'Outfit',Arial,sans-serif;
+  color:var(--text);
+  letter-spacing:-.04em;
+}
+
+h1{
+  font-size:clamp(3.1rem,6vw,5.7rem);
+  line-height:.94;
+  margin-top:24px;
+}
+
+h2{
+  font-size:clamp(2.7rem,5.5vw,5.2rem);
+  line-height:.96;
+}
+
+h3{font-size:1.8rem}
+
+p{
+  color:var(--muted);
+  line-height:1.9;
+  font-size:1.04rem;
+}
+
+.hero p{
+  margin-top:28px;
+  max-width:640px;
+}
+
+.gradient-text{
+  background:linear-gradient(135deg,var(--cyan),#fff,var(--violet));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.buttons{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-top:38px;
+}
+
+.hero-visual{
+  position:relative;
+  min-height:620px;
+}
+
+.device-card{
+  position:absolute;
+  inset:25px 0 0 30px;
+  border-radius:34px;
+  background:linear-gradient(135deg,rgba(15,23,42,.95),rgba(30,41,59,.82));
+  border:1px solid rgba(103,232,249,.24);
+  box-shadow:0 35px 100px rgba(0,0,0,.55);
+  overflow:hidden;
+  transform:rotateY(-8deg) rotateX(4deg);
+}
+
+.device-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.62;
+  filter:saturate(1.1) contrast(1.05);
+}
+
+.device-card:after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(5,7,15,.92),rgba(5,7,15,.20));
+}
+
+.screen-ui{
+  position:absolute;
+  z-index:2;
+  left:38px;
+  right:38px;
+  bottom:38px;
+  border-radius:28px;
+  padding:26px;
+  background:rgba(5,7,15,.72);
+  border:1px solid rgba(103,232,249,.22);
+  backdrop-filter:blur(14px);
+}
+
+.screen-ui h3{
+  font-size:2.4rem;
+  margin-top:12px;
+}
+
+.code-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  border-radius:999px;
+  padding:10px 14px;
+  background:rgba(103,232,249,.10);
+  border:1px solid rgba(103,232,249,.20);
+  color:#e0f2fe;
+  font-size:.9rem;
+  font-weight:700;
+}
+
+.float{
+  position:absolute;
+  z-index:3;
+  border-radius:24px;
+  padding:20px;
+  background:rgba(15,23,42,.82);
+  border:1px solid rgba(103,232,249,.20);
+  backdrop-filter:blur(14px);
+  box-shadow:0 22px 55px rgba(0,0,0,.4);
+}
+
+.float strong{
+  display:block;
+  font-size:1.55rem;
+  color:var(--cyan);
+}
+
+.float span{
+  display:block;
+  margin-top:6px;
+  color:var(--muted);
+  font-size:.9rem;
+}
+
+.float-one{right:-6px;top:75px}
+.float-two{left:-6px;top:190px;bottom:auto}
+
+.title{
+  text-align:center;
+  max-width:830px;
+  margin:0 auto 68px;
+}
+
+.title h2{margin-top:18px}
+.title p{margin-top:22px}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+}
+
+.card{
+  background:linear-gradient(180deg,rgba(15,23,42,.86),rgba(15,23,42,.62));
+  border:1px solid var(--line);
+  border-radius:30px;
+  padding:34px;
+  box-shadow:0 22px 60px rgba(0,0,0,.28);
+  transition:.3s ease;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(103,232,249,.35);
+}
+
+.icon{
+  width:58px;
+  height:58px;
+  display:grid;
+  place-items:center;
+  border-radius:18px;
+  background:linear-gradient(135deg,rgba(103,232,249,.14),rgba(167,139,250,.14));
+  border:1px solid rgba(103,232,249,.18);
+  font-size:1.5rem;
+  margin-bottom:22px;
+}
+
+.card h3{margin-bottom:14px}
+
+.price{
+  font-size:2.1rem;
+  font-weight:900;
+  color:var(--cyan);
+  margin:18px 0;
+}
+
+.card ul{
+  list-style:none;
+  margin-top:20px;
+}
+
+.card li{
+  margin-bottom:12px;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.featured{
+  transform:scale(1.04);
+  border-color:rgba(103,232,249,.38);
+  background:linear-gradient(135deg,rgba(56,189,248,.15),rgba(167,139,250,.15));
+}
+
+.tag{
+  display:inline-block;
+  padding:8px 14px;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+  color:#020617;
+  font-size:.75rem;
+  font-weight:900;
+  margin-bottom:16px;
+}
+
+.portfolio{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:28px;
+}
+
+.portfolio-card{
+  position:relative;
+  height:350px;
+  overflow:hidden;
+  border-radius:30px;
+  border:1px solid var(--line);
+  box-shadow:0 22px 60px rgba(0,0,0,.3);
+}
+
+.portfolio-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.5s ease;
+}
+
+.portfolio-card:hover img{transform:scale(1.07)}
+
+.portfolio-card:after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(2,6,23,.92),rgba(2,6,23,.10));
+}
+
+.portfolio-info{
+  position:absolute;
+  bottom:28px;
+  left:28px;
+  right:28px;
+  z-index:2;
+}
+
+.portfolio-info h3,.portfolio-info p{color:white}
+
+.cta{
+  text-align:center;
+  padding:95px 35px;
+  border-radius:36px;
+  background:linear-gradient(135deg,rgba(56,189,248,.13),rgba(167,139,250,.13));
+  border:1px solid rgba(103,232,249,.20);
+  box-shadow:0 30px 80px rgba(0,0,0,.25);
+}
+
+footer a{color:inherit;text-underline-offset:3px}
+
+footer{
+  padding:42px 0;
+  text-align:center;
+  border-top:1px solid var(--line);
+  color:rgba(226,232,240,.58);
+}
+
+@media(max-width:900px){
+  header{position:sticky;top:0}
+  nav{flex-wrap:wrap;gap:14px;padding:14px 0}
+  nav ul{order:3;display:flex;width:100%;gap:18px;flex-wrap:wrap}
+  nav ul a{font-size:.9rem}
+  nav .btn{padding:10px 15px;font-size:.85rem}
+  .hero{padding-top:60px;min-height:auto}
+  section{padding:70px 0}
+  .grid-2,.cards,.portfolio{grid-template-columns:1fr}
+  .hero-visual{min-height:520px}
+  .device-card{inset:0}
+  .float-two{top:12px;left:0}
+  .featured{transform:none}
+  .logo-text{font-size:1.25rem}
+}
+
+/* Common layout refinements for a clean, organized presentation. */
+header{position:sticky;top:0;background:rgba(5,7,15,.94)}
+nav{gap:22px;padding:12px 0}
+.logo-wrap{position:relative;width:224px;height:61px;overflow:hidden;flex-shrink:0;display:block}
+.brand-logo{position:absolute;width:132%;height:auto;top:50%;left:50%;transform:translate(-50%,-49%);max-width:none;filter:hue-rotate(155deg) saturate(1.35) brightness(1.07)}
+nav ul{gap:24px}
+nav ul a[aria-current="page"]{color:var(--cyan);border-bottom:2px solid var(--cyan);padding-bottom:6px}
+nav>.btn{white-space:nowrap}
+section{padding:78px 0}
+.hero{min-height:0;padding:66px 0 75px}
+.grid-2{grid-template-columns:1fr 1fr;gap:56px}
+h1{font-size:clamp(3rem,5.2vw,5rem);line-height:1.02;letter-spacing:-.045em;margin-top:18px}
+h2{font-size:clamp(2.3rem,4.2vw,3.8rem);line-height:1.08;letter-spacing:-.04em}
+h3{font-size:1.5rem;line-height:1.2}
+small{font-size:.77rem;letter-spacing:.19em}
+p{line-height:1.7}
+.hero p{margin-top:22px}
+.buttons{margin-top:26px;gap:12px}
+.hero-visual{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;min-height:0}
+.device-card{position:relative;inset:auto;grid-column:1/-1;min-height:385px;aspect-ratio:1.3/1;transform:none;border-radius:18px;box-shadow:0 18px 50px #0005}
+.device-card img{position:absolute;inset:0;opacity:.65}
+.screen-ui{left:18px;right:18px;bottom:18px;padding:22px 24px;border-radius:14px}
+.screen-ui h3{font-size:clamp(1.4rem,2vw,1.9rem);line-height:1.14}
+.screen-ui p{margin-top:8px;font-size:.95rem;line-height:1.65}
+.float{position:static;min-width:0;text-align:left;display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:12px;box-shadow:none}
+.float strong{font-size:1.3rem;flex-shrink:0}
+.float span{margin:0;font-size:.84rem;line-height:1.4}
+.title{max-width:820px;margin:0 auto 42px}
+.title h2{margin-top:13px}.title p{margin-top:15px}
+.cards{gap:20px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.card{position:relative;padding:28px;border-radius:16px;min-width:0;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px)}
+.card h3{margin-bottom:10px}
+.icon{width:44px;height:44px;font-size:1.1rem;border-radius:10px;margin-bottom:18px}
+.featured{transform:none;border-color:rgba(103,232,249,.7)}
+.tag{position:absolute;right:15px;top:20px;max-width:calc(100% - 75px);font-size:.69rem;padding:6px 10px}
+.price{font-size:clamp(1.5rem,2.4vw,2rem);margin:15px 0;letter-spacing:-.04em}
+.card ul{margin-top:16px;margin-bottom:22px}
+.card li{line-height:1.55;margin-bottom:10px;font-size:.96rem}
+.package-link{align-self:flex-start;margin-top:auto;padding:10px 17px;font-size:.87rem}
+.portfolio{gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.portfolio-card{height:320px;border-radius:16px}
+.cta{padding:54px 30px;border-radius:18px}
+.cta h2{margin-top:12px}.cta p{margin-top:18px}.cta .buttons{justify-content:center}
+.next-step{padding-top:0}
+footer{padding:25px 0}
+.footer-layout{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;text-align:left}
+.footer-brand{width:183px;height:50px}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap;font-size:.9rem}
+.footer-links a{text-decoration:none}.footer-links a:hover{color:var(--cyan)}
+@media(max-width:1050px){nav ul{gap:16px}.logo-wrap{width:188px;height:54px}.grid-2{gap:32px}.card{padding:22px}.device-card{min-height:340px}.float{padding:12px;gap:7px}.float span{font-size:.78rem}}
+@media(max-width:900px){nav{gap:10px;padding:10px 0}nav ul{order:3;display:flex;width:100%;gap:16px;flex-wrap:wrap;padding:3px 0 7px}.logo-wrap{width:185px;height:52px}.grid-2,.cards,.portfolio{grid-template-columns:1fr}.hero{padding:42px 0 57px}.hero-visual{min-height:0;max-width:650px;width:100%;margin:auto}.device-card{aspect-ratio:1.3/1;min-height:335px}.float{position:static}.featured{transform:none}section{padding:54px 0}.card{padding:24px}.tag{right:17px}.footer-layout{gap:14px}.footer-brand{width:165px;height:48px}.footer-links{gap:14px}.price{font-size:1.85rem}}
+@media(max-width:480px){nav>.btn{font-size:.8rem;padding:10px 12px}.logo-wrap{width:151px;height:45px}nav ul{gap:14px}nav ul a{font-size:.84rem}.device-card{min-height:300px;aspect-ratio:auto}.screen-ui{padding:15px;left:12px;right:12px;bottom:12px}.screen-ui p{font-size:.88rem}.float{flex-direction:column;align-items:flex-start;gap:2px}.float span{font-size:.78rem}.cta{padding:38px 18px}.portfolio-card{height:250px}.footer-links{font-size:.84rem}}
+
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="index.html" class="logo-wrap"><img class="brand-logo" src="assets/code-and-co-logo.webp" alt="Code &amp; Co. — Web Development, Design, Digital Solutions"></a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="btn btn-secondary">Start A Project</a>
+    </nav>
+  </div>
+</header>
+
+
+<section class="hero">
+  <div class="container">
+    <div class="cta">
+      <small>Contact Code &amp; Co</small>
+      <h1>Let’s Build Your Website.</h1>
+      <p style="max-width:760px;margin:24px auto 0;">Ready to launch a modern website? Email us or DM us on Instagram for a custom quote.</p>
+      <div class="buttons" style="justify-content:center;">
+        <a href="mailto:jkdigitalstudios@outlook.com" class="btn btn-primary">Email Code &amp; Co</a>
+        <a href="https://instagram.com/madeby_velora" class="btn btn-secondary">DM On Instagram</a>
+      </div>
+      <p style="margin-top:35px;">Instagram: @madeby_velora<br>Email: jkdigitalstudios@outlook.com</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-layout"><div><a href="index.html" class="logo-wrap footer-brand"><img class="brand-logo" src="assets/code-and-co-logo.webp" alt="Code &amp; Co."></a></div><div class="footer-links"><a href="services.html">Services</a><a href="pricing.html">Pricing</a><a href="portfolio.html">Portfolio</a></div><div class="footer-links"><a href="https://instagram.com/madeby_velora">Instagram</a><a href="mailto:jkdigitalstudios@outlook.com">Email us</a></div></div>
+  </div>
+</footer>
+</body>
+</html>
